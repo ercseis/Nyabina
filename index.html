@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nyuszis Futás Játék</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🏃‍♀️ Nyuszis Futás</h1>
+            <div class="game-info">
+                <div class="score">Pontszám: <span id="score">0</span></div>
+                <div class="lives">Élet: <span id="lives">3</span></div>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+        </div>
+        
+        <div class="controls">
+            <p>Használd a <strong>←</strong> és <strong>→</strong> billentyűket a mozgáshoz!</p>
+            <p>Kerüld el a nyuszikat és jutsd el a lányt az ágyhoz!</p>
+        </div>
+        
+        <div id="gameOverScreen" class="game-over hidden">
+            <div class="game-over-content">
+                <h2 id="gameOverTitle">Játék Vége!</h2>
+                <p id="gameOverMessage">Egy nyuszi elkapott!</p>
+                <p>Pontszám: <span id="finalScore">0</span></p>
+                <button id="restartBtn" class="btn">Újra</button>
+            </div>
+        </div>
+        
+        <div id="winScreen" class="win-screen hidden">
+            <div class="win-content">
+                <h2>🎉 Győzelem! 🎉</h2>
+                <p>Sikeresen eljutottál az ágyhoz!</p>
+                <p>Pontszám: <span id="winScore">0</span></p>
+                <button id="playAgainBtn" class="btn">Újra Játék</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>

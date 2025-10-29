@@ -1,0 +1,44 @@
+[build]
+  # Nincs szükség build parancsra, mivel ez egy egyszerű statikus oldal
+  publish = "."
+
+[build.environment]
+  # Node.js verzió (opcionális)
+  NODE_VERSION = "18"
+
+[[headers]]
+  # Minden fájlra vonatkozó biztonsági fejlécek
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  # Cache beállítások a statikus fájlokhoz
+  for = "*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  # HTML fájlok rövidebb cache idővel
+  for = "*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+# Átirányítások (ha szükséges)
+[[redirects]]
+  from = "/game"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/play"
+  to = "/"
+  status = 301
